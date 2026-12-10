@@ -1,40 +1,43 @@
 import express from 'express';
-import authRoutes from './routes/authRoutes.mjs'; 
-// import workoutroutes from './routes/workoutRoutes.mjs';
-import workoutroutes  from './Routes/workoutRoutes.mjs'
-import nutritionroutes  from './Routes/nutritionRoutes.mjs'
-import progressRoutes  from './Routes/progressRoutes.mjs'
-
+import authRoutes from './Routes/authRoutes.mjs';
+import workoutroutes from './Routes/workoutRoutes.mjs';
+import nutritionroutes from './Routes/nutritionRoutes.mjs';
+import progressRoutes from './Routes/progressRoutes.mjs';
+import reminderRoutes from './Routes/reminderRoutes.mjs';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
- import reminderRoutes from './Routes/reminderRoutes.mjs';
+import cors from 'cors';
 
 dotenv.config();
- const PORT = process.env.PORT || 5000;
- import cors from 'cors';
+const PORT = process.env.PORT || 5000;
 
 const app = express();
 
 app.use(cors({
-  origin: 'http://localhost:5173', // allow frontend origin
-  credentials: true                
+  origin: '*',
+  credentials: true
 }));
 
 app.use(express.json());
 
- 
- app.use('/api', authRoutes); 
- app.use('/api/', workoutroutes); 
- app.use('/api/',nutritionroutes);
- app.use('/api/', progressRoutes);
-
+app.use('/api', authRoutes);
+app.use('/api/', workoutroutes);
+app.use('/api/', nutritionroutes);
+app.use('/api/', progressRoutes);
 app.use('/api/', reminderRoutes);
 
-
+app.get('/', (req, res) => {
+  res.json({ message: 'Fitness Tracker Backend is Live!' });
+});
 
 mongoose.connect(process.env.MONGO_URI)
   .then(() => {
     console.log('MongoDB connected');
-    app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
   })
   .catch(err => console.error('MongoDB error:', err));
+
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+}
+
+export default app;
