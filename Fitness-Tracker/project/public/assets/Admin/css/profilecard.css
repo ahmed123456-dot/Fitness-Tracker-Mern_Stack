@@ -1,0 +1,65 @@
+body {
+  background-color: #f9f9fa;
+}
+
+.padding {
+  padding: 3rem !important;
+}
+
+.user-card-full {
+  overflow: hidden;
+  border-radius: 5px;
+  box-shadow: 0 1px 20px 0 rgba(69, 90, 100, 0.08);
+  border: none;
+  margin-bottom: 30px;
+}
+
+.user-profile {
+  border-radius: 5px 0 0 5px;
+  padding: 20px 0;
+  background: linear-gradient(to right, #ee5a6f, #f29263);
+  color: white;
+  text-align: center;
+}
+
+.user-profile img {
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.card-block {
+  padding: 1.25rem;
+}
+
+.b-b-default {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.f-w-600 {
+  font-weight: 600;
+}
+
+.text-muted {
+  color: #919aa3 !important;
+}
+
+.social-link {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 20px;
+}
+
+.social-link li {
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.social-link li a {
+  font-size: 20px;
+  color: #333;
+  transition: color 0.3s;
+}
+
+.social-link li a:hover {
+  color: #007bff;
+}
