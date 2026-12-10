@@ -3,7 +3,7 @@
 
 
 const API = axios.create({
-  baseURL: import.meta.env.VITE_SERVER_URL || 'http://localhost:5000/api',
+  baseURL: import.meta.env.VITE_SERVER_URL || 'https://fitness-tracker-mern-stack.vercel.app/api',
   withCredentials: true,
 });
 
