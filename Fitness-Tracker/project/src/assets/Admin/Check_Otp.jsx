@@ -23,7 +23,7 @@ const Check_Otp = () => {
     setOtp(e.target.value.replace(/\D/g, ''));
   };
 
-  import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Check_otp, Forgot_Pass } from '../../api/auth'
 import { useNavigate, Link } from 'react-router'
 
