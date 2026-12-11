@@ -109,7 +109,7 @@ const Check_Otp = () => {
               <button
                 className="fp-btn outline"
                 type="button"
-                onClick={handleResend}
+                
                 disabled={cooldown > 0}
               >
                 {cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend OTP'}
