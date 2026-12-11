@@ -39,19 +39,7 @@ const Check_Otp = () => {
   };
 
 
-  const handleResend = async () => {
-    if (cooldown > 0 || !email) return;
-    try {
-      const res = await Forgot_Pass({ email });
-      setMsg({ type: 'success', text: res.data.message || 'OTP sent again' });
-      setCooldown(30);
-    } catch (err) {
-      setMsg({
-        type: 'error',
-        text: err.response?.data?.message || 'Could not resend OTP',
-      });
-    }
-  };
+ 
 
   return (
     <>
