@@ -59,10 +59,64 @@ export const registerUser = async (req, res) => {
     const verifyLink = `${process.env.SERVER_URL}/api/verify-email/${verificationToken}`;
 
     const emailHtml = `
-      <h3>Email Verification</h3>
-      <p>Click the link to verify your email:</p>
-      <a href="${verifyLink}">${verifyLink}</a>
-    `;
+<div style="margin:0; padding:40px 16px; background-color:#0b0b0b; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px; margin:0 auto; background-color:#141414; border:1px solid #262626; border-radius:14px; overflow:hidden; box-shadow:0 16px 40px rgba(0,0,0,0.6);">
+    
+    <!-- Top Accent Bar -->
+    <tr>
+      <td style="height:5px; background:linear-gradient(90deg, #ff1313 0%, #b80000 100%);"></td>
+    </tr>
+
+    <!-- Header / Brand -->
+    <tr>
+      <td style="padding:32px 32px 16px; text-align:center;">
+        <div style="display:inline-block; padding:6px 14px; background-color:rgba(255, 19, 19, 0.12); border:1px solid rgba(255, 19, 19, 0.35); border-radius:20px; color:#ff2e2e; font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:14px;">
+          Health &amp; Fitness Tracker
+        </div>
+        <h2 style="margin:0; color:#ffffff; font-size:26px; font-weight:800; letter-spacing:-0.5px; text-transform:uppercase;">
+          Verify Your Email
+        </h2>
+      </td>
+    </tr>
+
+    <!-- Body Text -->
+    <tr>
+      <td style="padding:8px 36px 28px; text-align:center;">
+        <p style="margin:0 0 26px; color:#b3b3b3; font-size:15px; line-height:1.65;">
+          Welcome to <strong style="color:#ffffff;">Health &amp; Fitness</strong>! You're one step away from tracking your workouts, nutrition, and daily progress. Click the button below to activate your account:
+        </p>
+
+        <!-- Primary CTA Button -->
+        <a href="${verifyLink}" target="_blank" style="display:inline-block; padding:15px 34px; background-color:#ff1313; color:#ffffff; text-decoration:none; font-size:14px; font-weight:700; letter-spacing:1px; text-transform:uppercase; border-radius:8px; box-shadow:0 8px 20px rgba(255, 19, 19, 0.35);">
+          Verify Email Address
+        </a>
+
+        <!-- Fallback Link -->
+        <div style="margin-top:30px; padding-top:20px; border-top:1px solid #242424; text-align:left;">
+          <p style="margin:0 0 6px; color:#777777; font-size:12px;">
+            Button not working? Copy and paste this link into your browser:
+          </p>
+          <p style="margin:0; word-break:break-all; font-size:12px;">
+            <a href="${verifyLink}" style="color:#ff4d4d; text-decoration:underline;">${verifyLink}</a>
+          </p>
+        </div>
+      </td>
+    </tr>
+
+    <!-- Footer -->
+    <tr>
+      <td style="padding:18px 32px; background-color:#0f0f0f; border-top:1px solid #1f1f1f; text-align:center;">
+        <p style="margin:0; color:#666666; font-size:12px; line-height:1.5;">
+          If you didn't create an account, you can safely ignore this email.<br/>
+          &copy; 2026 Health &amp; Fitness Tracker. All rights reserved.
+        </p>
+      </td>
+    </tr>
+
+  </table>
+</div>
+`
+;
 
     await sendEmail(email, 'Verify Your Email', emailHtml);
 
