@@ -92,7 +92,7 @@ export default function Signup() {
         .signup-card {
           background: #fff;
           border-radius: 12px;
-          padding: 40px 36px;
+          padding: 44px 40px;
           box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
         }
 
@@ -194,10 +194,21 @@ export default function Signup() {
           object-fit: cover;
         }
 
+        /* Form grid: fields ke beech khula spacing */
+        .signup-card .form-tittle { margin-bottom: 32px; }
+        .signup-card .signup-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 28px 24px;
+        }
+        .signup-card .signup-field,
+        .signup-card .signup-full { min-width: 0; }
+        .signup-card .signup-full { grid-column: 1 / -1; }
+        .signup-card .signup-field .form-box { margin: 0 !important; }
+
         /* Error */
         .signup-card .signup-error {
-          width: 100%;
-          margin: 0 12px 24px;
+          margin: 0 0 20px;
           padding: 10px 14px;
           border-radius: 8px;
           background: #fdecec;
@@ -207,8 +218,28 @@ export default function Signup() {
           font-weight: 600;
         }
 
-        /* Buttons */
-        .signup-card .signup-actions { gap: 12px; flex-wrap: wrap; }
+        /* Buttons: dono barabar size ke aur bade */
+        .signup-card .signup-actions {
+          gap: 16px;
+          flex-wrap: wrap;
+          margin-top: 8px;
+        }
+        .signup-card .signup-actions .boxed-btn,
+        .signup-card .signup-actions .btn {
+          flex: 1 1 220px;
+          display: inline-flex !important;
+          align-items: center;
+          justify-content: center;
+          min-height: 58px !important;
+          padding: 0 32px !important;
+          margin: 0 !important;
+          border-radius: 8px;
+          font-size: 16px !important;
+          font-weight: 700;
+          line-height: 1.2;
+          text-align: center;
+          cursor: pointer;
+        }
         .signup-card .signup-actions .btn:disabled {
           opacity: .7;
           cursor: not-allowed;
@@ -232,6 +263,13 @@ export default function Signup() {
         /* Layout */
         .signup-section { margin-bottom: 10%; }
 
+        @media (max-width: 767px) {
+          .signup-card .signup-grid {
+            grid-template-columns: 1fr;
+            gap: 22px;
+          }
+        }
+
         @media (max-width: 991px) {
           .signup-section { margin-bottom: 60px; }
           .signup-section .contact-form-main.mt-100 { margin-top: 60px !important; }
@@ -244,13 +282,12 @@ export default function Signup() {
           .signup-section .contact-form-main.mt-100 { margin-top: 32px !important; }
           .signup-card { padding: 24px 18px; border-radius: 10px; }
           .signup-card .section-tittle h2 { font-size: 26px; line-height: 1.3; }
-          .signup-card .signup-error { margin: 0 12px 20px; font-size: 13px; }
+          .signup-card .signup-error { font-size: 13px; }
           .signup-card .signup-actions { flex-direction: column; }
           .signup-card .signup-actions .boxed-btn,
           .signup-card .signup-actions .btn {
+            flex: 0 0 auto;
             width: 100%;
-            text-align: center;
-            margin: 0;
           }
           .slider-height2 .hero-cap2 h2 { font-size: 32px; }
         }
@@ -294,9 +331,9 @@ export default function Signup() {
                     {/* End Section Title */}
 
                     <form id="contact-form" onSubmit={handleSubmit} encType="multipart/form-data">
-                      <div className="row">
-                        <div className="col-md-6">
-                          <div className="form-box user-icon mb-30">
+                      <div className="signup-grid">
+                        <div className="signup-field">
+                          <div className="form-box user-icon">
                             <input
                               type="text"
                               name="name"
@@ -311,8 +348,8 @@ export default function Signup() {
                           </div>
                         </div>
 
-                        <div className="col-md-6">
-                          <div className="form-box subject-icon mb-30">
+                        <div className="signup-field">
+                          <div className="form-box subject-icon">
                             <input
                               type="number"
                               name="age"
@@ -329,8 +366,8 @@ export default function Signup() {
                           </div>
                         </div>
 
-                        <div className="col-md-6">
-                          <div className="form-box email-icon mb-30">
+                        <div className="signup-field">
+                          <div className="form-box email-icon">
                             <input
                               type="email"
                               name="email"
@@ -345,8 +382,8 @@ export default function Signup() {
                           </div>
                         </div>
 
-                        <div className="col-md-6">
-                          <div className="form-box subject-icon mb-30 password-wrap">
+                        <div className="signup-field">
+                          <div className="form-box subject-icon password-wrap">
                             <input
                               type={showPassword ? 'text' : 'password'}
                               name="password"
@@ -370,8 +407,8 @@ export default function Signup() {
                           </div>
                         </div>
 
-                        <div className="col-md-6">
-                          <div className="form-box subject-icon mb-30">
+                        <div className="signup-field">
+                          <div className="form-box subject-icon">
                             <input
                               type="number"
                               name="height"
@@ -388,8 +425,8 @@ export default function Signup() {
                           </div>
                         </div>
 
-                        <div className="col-md-6">
-                          <div className="form-box subject-icon mb-30">
+                        <div className="signup-field">
+                          <div className="form-box subject-icon">
                             <input
                               type="number"
                               name="weight"
@@ -406,8 +443,8 @@ export default function Signup() {
                           </div>
                         </div>
 
-                        <div className="col-md-6">
-                          <div className="form-box subject-icon mb-30">
+                        <div className="signup-field">
+                          <div className="form-box subject-icon">
                             <select
                               name="gender"
                               aria-label="Gender"
@@ -424,8 +461,8 @@ export default function Signup() {
                           </div>
                         </div>
 
-                        <div className="col-md-6">
-                          <div className="form-box subject-icon mb-30">
+                        <div className="signup-field">
+                          <div className="form-box subject-icon">
                             <select
                               name="goal"
                               aria-label="Fitness goal"
@@ -443,8 +480,8 @@ export default function Signup() {
                           </div>
                         </div>
 
-                        <div className="col-md-6">
-                          <div className="form-box subject-icon mb-30">
+                        <div className="signup-field">
+                          <div className="form-box subject-icon">
                             <select
                               name="activityLevel"
                               aria-label="Activity level"
@@ -463,8 +500,8 @@ export default function Signup() {
                           </div>
                         </div>
 
-                        <div className="col-md-6">
-                          <div className="form-box mb-30 file-field">
+                        <div className="signup-field">
+                          <div className="form-box file-field">
                             {preview && (
                               <img
                                 src={preview}
@@ -483,7 +520,7 @@ export default function Signup() {
                           </div>
                         </div>
 
-                        <div className="col-lg-12">
+                        <div className="signup-full">
                           {msg && (
                             <p className="signup-error" role="alert">
                               {msg}
