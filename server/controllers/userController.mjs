@@ -182,10 +182,68 @@ else{
     await user.save();
 
     const emailHtml = `
-      <h3>Email Verification</h3>
-      <p>Your OTP is: <strong>${newOtp}</strong></p>
-      <p>This OTP will expire in 5 minutes.</p>
-    `;
+<div style="margin:0; padding:40px 16px; background-color:#0b0b0b; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px; margin:0 auto; background-color:#141414; border:1px solid #262626; border-radius:14px; overflow:hidden; box-shadow:0 16px 40px rgba(0,0,0,0.6);">
+    
+    <!-- Top Accent Bar -->
+    <tr>
+      <td style="height:5px; background:linear-gradient(90deg, #ff1313 0%, #b80000 100%);"></td>
+    </tr>
+
+    <!-- Header / Brand -->
+    <tr>
+      <td style="padding:32px 32px 16px; text-align:center;">
+        <div style="display:inline-block; padding:6px 14px; background-color:rgba(255, 19, 19, 0.12); border:1px solid rgba(255, 19, 19, 0.35); border-radius:20px; color:#ff2e2e; font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:14px;">
+          Health &amp; Fitness Tracker
+        </div>
+        <h2 style="margin:0; color:#ffffff; font-size:26px; font-weight:800; letter-spacing:-0.5px; text-transform:uppercase;">
+          Email Verification
+        </h2>
+      </td>
+    </tr>
+
+    <!-- Body & OTP Box -->
+    <tr>
+      <td style="padding:8px 36px 28px; text-align:center;">
+        <p style="margin:0 0 24px; color:#b3b3b3; font-size:15px; line-height:1.65;">
+          Use the One-Time Password (OTP) below to complete your verification on <strong style="color:#ffffff;">Health &amp; Fitness</strong>:
+        </p>
+
+        <!-- OTP Display Box -->
+        <div style="margin:0 auto 24px; padding:18px 28px; background-color:#1c1c1c; border:2px dashed #ff1313; border-radius:12px; display:inline-block;">
+          <span style="font-family:'Courier New', Courier, monospace; font-size:34px; font-weight:800; letter-spacing:8px; color:#ffffff; display:block; padding-left:8px;">
+            ${newOtp}
+          </span>
+        </div>
+
+        <!-- Expiry Warning -->
+        <p style="margin:0; color:#ff4d4d; font-size:13px; font-weight:600;">
+          &#9201; This OTP will expire in 5 minutes.
+        </p>
+
+        <!-- Security Note -->
+        <div style="margin-top:28px; padding-top:18px; border-top:1px solid #242424;">
+          <p style="margin:0; color:#777777; font-size:12px; line-height:1.5;">
+            For your security, never share this verification code with anyone.
+          </p>
+        </div>
+      </td>
+    </tr>
+
+    <!-- Footer -->
+    <tr>
+      <td style="padding:18px 32px; background-color:#0f0f0f; border-top:1px solid #1f1f1f; text-align:center;">
+        <p style="margin:0; color:#666666; font-size:12px; line-height:1.5;">
+          If you didn't request this code, you can safely ignore this email.<br/>
+          &copy; 2026 Health &amp; Fitness Tracker. All rights reserved.
+        </p>
+      </td>
+    </tr>
+
+  </table>
+</div>
+`
+;
 
     await sendEmail(email, 'Verify Your Email', emailHtml);
 
