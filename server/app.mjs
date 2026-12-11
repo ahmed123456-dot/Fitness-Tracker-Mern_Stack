@@ -9,13 +9,19 @@ import dotenv from 'dotenv';
 import cors from 'cors';
 
 dotenv.config();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || "https://fitness-tracker-mern-stack.vercel.app/api/";
 
 const app = express();
 
 app.use(cors({
-  origin: '*',
-  credentials: true
+  origin: [
+    'https://vercel.app',
+    'http://localhost:5173',
+    /\.vercel\.app$/
+  ],
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 }));
 
 app.use(express.json());
