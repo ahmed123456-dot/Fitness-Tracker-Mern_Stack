@@ -23,8 +23,26 @@ app.use(cors({
 }));
 
 
-
 app.use(express.json());
+
+let isConnected = false;
+
+async function connectDB() {
+  if (isConnected) return;
+  await mongoose.connect(process.env.MONGO_URI);
+  isConnected = true;
+  console.log('MongoDB connected');
+}
+
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    console.error('MongoDB connection error:', err);
+    res.status(500).json({ message: 'Database connection failed' });
+  }
+});
 
 app.use('/api', authRoutes);
 app.use('/api/', workoutroutes);
@@ -36,14 +54,10 @@ app.get('/', (req, res) => {
   res.json({ message: 'Fitness Tracker Backend is Live!' });
 });
 
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log('MongoDB connected');
-  })
-  .catch(err => console.error('MongoDB error:', err));
-
 if (process.env.NODE_ENV !== 'production') {
-  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+  connectDB().then(() => {
+    app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+  });
 }
 
 export default app;
