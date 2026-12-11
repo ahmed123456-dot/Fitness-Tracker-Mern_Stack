@@ -28,6 +28,23 @@ const UserIcon = ({ size = 22 }) => (
   </svg>
 )
 
+const ArrowIcon = ({ size = 16 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M5 12h14" />
+    <path d="M13 6l6 6-6 6" />
+  </svg>
+)
+
 const Header = () => {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -36,11 +53,11 @@ const Header = () => {
   useEffect(() => {
     getProfile()
       .then((res) => setUser(res.data.user))
-      .catch(() => setUser(null)) // login nahi hai to bas "Become a member" dikhao
+      .catch(() => setUser(null)) // not logged in: just show "Become a member"
       .finally(() => setLoading(false))
   }, [])
 
-  // Escape dabane ya screen bari hone par mobile menu band kar do
+  // Close the mobile menu on Escape or when the screen gets wide
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && setMenuOpen(false)
     const onResize = () => window.innerWidth >= 992 && setMenuOpen(false)
@@ -58,7 +75,7 @@ const Header = () => {
   return (
     <>
       <style>{`
-        .header-area { --hdr-accent: #e8202a; }
+        .header-area { --hdr-accent: #ff4d4d; --hdr-accent-dark: #e63939; }
 
         .hdr-logo img { max-width: 100%; height: auto; }
 
@@ -66,44 +83,73 @@ const Header = () => {
         .header-area .main-menu #navigation li a.hdr-active { color: var(--hdr-accent); }
 
         /* "Become a member" button */
-        .header-area .header-right-btn .header-btn {
+        .header-area .header-right-btn .header-btn,
+        .hdr-panel .hdr-panel-cta .header-btn {
           display: inline-flex !important;
           align-items: center;
           justify-content: center;
+          gap: 10px;
           min-height: 48px;
-          padding: 0 30px !important;
+          padding: 0 26px !important;
           line-height: 1 !important;
-          border-radius: 999px;
+          border: 0 !important;
+          border-radius: 999px !important;
+          background: linear-gradient(135deg, var(--hdr-accent), var(--hdr-accent-dark)) !important;
+          color: #fff !important;
           font-size: 15px;
           font-weight: 700;
+          letter-spacing: .2px;
           white-space: nowrap;
           cursor: pointer;
-          transition: transform .2s ease, box-shadow .2s ease;
+          box-shadow: 0 8px 22px rgba(255, 77, 77, 0.38);
+          transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
         }
-        .header-area .header-right-btn .header-btn:hover {
-          transform: translateY(-1px);
-          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+        .header-area .header-right-btn .header-btn:hover,
+        .hdr-panel .hdr-panel-cta .header-btn:hover {
+          transform: translateY(-2px);
+          filter: brightness(1.05);
+          box-shadow: 0 12px 28px rgba(255, 77, 77, 0.5);
         }
+        .header-btn .hdr-btn-arrow { transition: transform .25s ease; }
+        .header-btn:hover .hdr-btn-arrow { transform: translateX(4px); }
 
         /* User icon (logged in) */
         .hdr-avatar {
+          position: relative;
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          width: 46px;
-          height: 46px;
+          width: 48px;
+          height: 48px;
           border-radius: 50%;
-          background: var(--hdr-accent);
+          background: linear-gradient(135deg, var(--hdr-accent), var(--hdr-accent-dark));
           color: #fff !important;
-          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
-          transition: transform .2s ease, filter .2s ease;
+          border: 3px solid #fff;
+          box-shadow: 0 0 0 2px var(--hdr-accent), 0 8px 20px rgba(255, 77, 77, 0.35);
+          transition: transform .25s ease, box-shadow .25s ease;
         }
-        .hdr-avatar:hover { transform: translateY(-1px); filter: brightness(.92); }
+        .hdr-avatar:hover {
+          transform: translateY(-2px) scale(1.04);
+          box-shadow: 0 0 0 2px var(--hdr-accent), 0 12px 26px rgba(255, 77, 77, 0.5);
+        }
+        /* Green "online" dot */
+        .hdr-avatar::after {
+          content: '';
+          position: absolute;
+          right: -1px;
+          bottom: -1px;
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background: #22c55e;
+          border: 2px solid #fff;
+        }
         .hdr-avatar:focus-visible,
         .hdr-toggle:focus-visible,
+        .header-btn:focus-visible,
         .hdr-panel a:focus-visible {
           outline: 3px solid #111;
-          outline-offset: 2px;
+          outline-offset: 3px;
         }
 
         /* Mobile hamburger */
@@ -116,9 +162,9 @@ const Header = () => {
           width: 46px;
           height: 46px;
           border: 0;
-          border-radius: 10px;
-          background: var(--hdr-accent);
-          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+          border-radius: 12px;
+          background: linear-gradient(135deg, var(--hdr-accent), var(--hdr-accent-dark));
+          box-shadow: 0 6px 18px rgba(255, 77, 77, 0.35);
           cursor: pointer;
         }
         .hdr-toggle span {
@@ -137,8 +183,9 @@ const Header = () => {
         .hdr-panel {
           margin: 12px 0 8px;
           padding: 8px 20px 20px;
-          border-radius: 14px;
+          border-radius: 16px;
           background: #fff;
+          border-top: 4px solid var(--hdr-accent);
           box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
         }
         .hdr-panel ul { list-style: none; margin: 0; padding: 0; }
@@ -151,30 +198,32 @@ const Header = () => {
           color: #111;
         }
         .hdr-panel ul a.hdr-active { color: var(--hdr-accent); }
-        .hdr-panel .hdr-panel-cta { margin-top: 14px; }
+        .hdr-panel .hdr-panel-cta { margin-top: 16px; }
         .hdr-panel .hdr-panel-cta .header-btn,
         .hdr-panel .hdr-panel-cta .hdr-profile-link {
           display: flex !important;
+          width: 100%;
+          min-height: 52px;
+          font-size: 16px;
+        }
+        .hdr-panel .hdr-profile-link {
           align-items: center;
           justify-content: center;
           gap: 10px;
-          width: 100%;
-          min-height: 52px;
-          padding: 0 24px !important;
+          padding: 0 24px;
           border-radius: 999px;
-          font-size: 16px;
-          font-weight: 700;
-          line-height: 1 !important;
-        }
-        .hdr-panel .hdr-profile-link {
-          background: var(--hdr-accent);
+          background: linear-gradient(135deg, var(--hdr-accent), var(--hdr-accent-dark));
           color: #fff !important;
+          font-weight: 700;
+          line-height: 1;
+          box-shadow: 0 8px 22px rgba(255, 77, 77, 0.38);
         }
 
         @media (prefers-reduced-motion: reduce) {
           .hdr-toggle span,
           .hdr-avatar,
-          .header-area .header-right-btn .header-btn { transition: none; }
+          .header-btn,
+          .header-btn .hdr-btn-arrow { transition: none; }
         }
       `}</style>
 
@@ -229,6 +278,9 @@ const Header = () => {
                         ) : (
                           <a href="/Signup" className="btn header-btn">
                             Become a member
+                            <span className="hdr-btn-arrow">
+                              <ArrowIcon />
+                            </span>
                           </a>
                         )}
                       </div>
@@ -278,6 +330,9 @@ const Header = () => {
                           ) : (
                             <a href="/Signup" className="btn header-btn">
                               Become a member
+                              <span className="hdr-btn-arrow">
+                                <ArrowIcon />
+                              </span>
                             </a>
                           )}
                         </div>
