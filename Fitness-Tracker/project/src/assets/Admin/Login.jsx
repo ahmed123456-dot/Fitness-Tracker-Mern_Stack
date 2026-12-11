@@ -1,61 +1,154 @@
 import React, { useState } from 'react'
-import logo from './img/logo/logo.png'
-
-import section_bg03 from './img/gallery/section_bg03.png'
-import footer from './img/logo/logo2_footer.png'
 import hero1 from './img/hero/h1_hero.png'
 import { login } from '../../api/auth'
-import { useNavigate } from 'react-router'
 import { toast } from 'react-toastify'
 
 export default function Login() {
+  const [form, setForm] = useState({ email: '', password: '' })
+  const [msg, setMsg] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
 
-  const [form, setForm] = useState({ email: '', password: '' });
-  const [msg, setMsg] = useState('');
-  const navigate = useNavigate();
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value })
+    if (msg) setMsg('') // typing shuru karte hi purana error hata do
+  }
 
-  const handleChange = (e) =>
-    setForm({ ...form, [e.target.name]: e.target.value });
   const handleSubmit = async (e) => {
-    e.preventDefault();
+    e.preventDefault()
+    if (loading) return
+
+    setLoading(true)
+    setMsg('')
+
     try {
-      const res = await login(form);
-      const { token, message, user } = res.data;
+      const res = await login({ ...form, email: form.email.trim() })
+      const { token, message, user } = res.data
 
-      localStorage.setItem('token', token);
-      localStorage.setItem('role', user.role);
-      alert(message);
+      localStorage.setItem('token', token)
+      localStorage.setItem('role', user.role)
+      toast.success(message || 'Login successful')
 
-
-      // Role-based redirection
-      if (user.role === 1) {
-        window.location.href = '/Admin/Dashboard'; // Admin dashboard route
-      } else {
-        window.location.href = '/'; // Regular user home page
-      }
+      // Role-based redirection (full reload taake navbar bhi update ho jaye)
+      const target = user.role === 1 ? '/Admin/Dashboard' : '/'
+      setTimeout(() => {
+        window.location.href = target
+      }, 800)
     } catch (err) {
-      setMsg(err.response?.data?.message || 'Login error');
+      setMsg(
+        err.response?.data?.message ||
+          'Login nahi ho saka. Email aur password check karke dobara try karein.'
+      )
+      setLoading(false)
     }
-  };
+  }
+
   return (
     <>
+      <style>{`
+        .login-card {
+          background: #fff;
+          border-radius: 12px;
+          padding: 40px 36px;
+          box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+        }
+        .login-card .form-box input {
+          width: 100%;
+          border-radius: 8px;
+          transition: border-color .2s ease, box-shadow .2s ease;
+        }
+        .login-card .form-box input:focus {
+          outline: none;
+          box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+        }
+        .login-card .password-wrap { position: relative; }
+        .login-card .password-wrap input { padding-right: 70px; }
+        .login-card .toggle-password {
+          position: absolute;
+          top: 50%;
+          right: 14px;
+          transform: translateY(-50%);
+          background: none;
+          border: 0;
+          padding: 4px;
+          font-size: 13px;
+          font-weight: 600;
+          color: #555;
+          cursor: pointer;
+        }
+        .login-card .toggle-password:hover { color: #000; }
+        .login-card .toggle-password:focus-visible {
+          outline: 2px solid currentColor;
+          outline-offset: 2px;
+        }
+        .login-card .login-error {
+          width: 100%;
+          margin: 0 12px 24px;
+          padding: 10px 14px;
+          border-radius: 8px;
+          background: #fdecec;
+          border-left: 4px solid #dc3545;
+          color: #b02a37;
+          font-size: 14px;
+          font-weight: 600;
+        }
+        .login-card .login-actions { gap: 12px; flex-wrap: wrap; }
+        .login-card .login-actions .btn:disabled {
+          opacity: .7;
+          cursor: not-allowed;
+        }
+        .login-card .forgot-link {
+          display: inline-block;
+          padding: 0;
+          margin-bottom: 14px;
+          font-size: 15px;
+          font-weight: 600;
+          color: #000;
+        }
+        .login-card .forgot-link:hover { text-decoration: underline; }
+        .login-section { margin-bottom: 10%; }
+        .login-hero-img {
+          height: 580px;
+          max-width: 100%;
+          object-fit: contain;
+        }
 
-      {/* ? Preloader Start */}
-      {/* <div id="preloader-active">
-    <div className="preloader d-flex align-items-center justify-content-center">
-      <div className="preloader-inner position-relative">
-        <div className="preloader-circle" />
-        <div className="preloader-img pere-text">
-          <img src="assets/img/logo/loder.png" alt="" />
-        </div>
-      </div>
-    </div>
-  </div> */}
-      {/* Preloader Start */}
+        /* Laptop / small desktop: image ko chota karo taake form se na takraye */
+        @media (max-width: 1199px) {
+          .login-hero-img { height: 440px; max-width: 38vw; }
+        }
 
+        /* Tablet aur neeche: side image hata do, form center mein */
+        @media (max-width: 991px) {
+          .login-section { margin-bottom: 60px; }
+          .login-section .contact-form-main.mt-100 { margin-top: 60px !important; }
+          .login-section .contact-form-main.mb-100 { margin-bottom: 0 !important; }
+          .login-section .from-left { display: none; }
+          .login-card { padding: 32px 28px; }
+        }
+
+        /* Mobile */
+        @media (max-width: 575px) {
+          .login-section { margin-bottom: 32px; }
+          .login-section .contact-form-main.mt-100 { margin-top: 32px !important; }
+          .login-card { padding: 24px 18px; border-radius: 10px; }
+          .login-card .section-tittle h2 { font-size: 26px; line-height: 1.3; }
+          /* 16px se iPhone input par zoom nahi karta */
+          .login-card .form-box input { font-size: 16px; }
+          .login-card .login-error { margin: 0 12px 20px; font-size: 13px; }
+          .login-card .login-actions { flex-direction: column; }
+          .login-card .login-actions .boxed-btn,
+          .login-card .login-actions .btn {
+            width: 100%;
+            text-align: center;
+            margin: 0;
+          }
+          .slider-height2 .hero-cap2 h2 { font-size: 32px; }
+        }
+      `}</style>
 
       <main>
-        {/*? Hero Start */}
+        {/* Hero Start */}
         <div className="slider-area2">
           <div className="slider-height2 d-flex align-items-center">
             <div className="container">
@@ -70,16 +163,17 @@ export default function Login() {
           </div>
         </div>
         {/* Hero End */}
-        {/*? Contact form Start */}
-        <div className="container" style={{ marginBottom: '20%' }}>
+
+        {/* Login form Start */}
+        <div className="container login-section">
           <div className="contact-form-main mt-100 mb-100">
             <div className="container">
-              <div className="row justify-content-end">
-                <div className="col-xl-7 col-lg-7">
-                  <div className="form-wrapper">
-                    {/*Section Tittle  */}
+              <div className="row justify-content-center justify-content-lg-end">
+                <div className="col-12 col-md-10 col-lg-7 col-xl-7">
+                  <div className="form-wrapper login-card">
+                    {/* Section Title */}
                     <div className="form-tittle">
-                      <div className="row ">
+                      <div className="row">
                         <div className="col-lg-11 col-md-10 col-sm-10">
                           <div className="section-tittle">
                             <span>Login Form</span>
@@ -88,39 +182,67 @@ export default function Login() {
                         </div>
                       </div>
                     </div>
-                    {/*End Section Tittle  */}
-                    <form id="contact-form" onSubmit={handleSubmit}>
+                    {/* End Section Title */}
+
+                    <form id="contact-form" onSubmit={handleSubmit} noValidate={false}>
                       <div className="row">
-
-                        <p className=" text-danger" style={{ fontWeight: 'bold' }}>{msg}</p>
+                        {msg && (
+                          <p className="login-error" role="alert">
+                            {msg}
+                          </p>
+                        )}
 
                         <div className="col-lg-12">
                           <div className="form-box subject-icon mb-30">
-                            <input name="email"
+                            <input
+                              name="email"
                               type="email"
-
                               placeholder="Email"
+                              autoComplete="email"
+                              aria-label="Email"
+                              value={form.email}
                               onChange={handleChange}
-                              required />
+                              disabled={loading}
+                              required
+                            />
                           </div>
                         </div>
-                        <div className="col-lg-12">
-                          <div className="form-box subject-icon mb-30">
-                            <input name="password"
-                              type="password"
 
+                        <div className="col-lg-12">
+                          <div className="form-box subject-icon mb-30 password-wrap">
+                            <input
+                              name="password"
+                              type={showPassword ? 'text' : 'password'}
                               placeholder="Password"
+                              autoComplete="current-password"
+                              aria-label="Password"
+                              value={form.password}
                               onChange={handleChange}
-                              required />
+                              disabled={loading}
+                              required
+                            />
+                            <button
+                              type="button"
+                              className="toggle-password"
+                              onClick={() => setShowPassword((s) => !s)}
+                              aria-label={showPassword ? 'Hide password' : 'Show password'}
+                            >
+                              {showPassword ? 'Hide' : 'Show'}
+                            </button>
                           </div>
                         </div>
-                        <div className="col-lg-12">
-                          <a href="Forgot-Password" className="nav nav-link" style={{ fontSize: '15px', fontWeight: 'bold', color: 'black' }}>Forgot Password...!</a>
 
-                          <div className="submit-info justify-content-start d-flex my-2">
-                            <a href="Signup" className="button button-contactForm boxed-btn me-4">Create Account</a>
-                            <button className="btn" type="submit">
-                              Login Account
+                        <div className="col-lg-12">
+                          <a href="Forgot-Password" className="forgot-link">
+                            Forgot password?
+                          </a>
+
+                          <div className="submit-info justify-content-start d-flex login-actions my-2">
+                            <a href="Signup" className="button button-contactForm boxed-btn">
+                              Create Account
+                            </a>
+                            <button className="btn" type="submit" disabled={loading}>
+                              {loading ? 'Logging in...' : 'Login Account'}
                             </button>
                           </div>
                         </div>
@@ -130,17 +252,15 @@ export default function Login() {
                 </div>
               </div>
             </div>
-            {/* contact left Img*/}
-            <div className="from-left ">
-              <img src={hero1} alt="" style={{ height: '580px' }} />
+
+            {/* Left image */}
+            <div className="from-left">
+              <img src={hero1} alt="" className="login-hero-img" />
             </div>
           </div>
         </div>
-        {/* Contact form End */}
+        {/* Login form End */}
       </main>
-
     </>
-
   )
 }
-
