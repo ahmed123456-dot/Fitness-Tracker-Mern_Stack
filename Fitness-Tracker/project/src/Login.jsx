@@ -13,9 +13,9 @@ function Logins() {
 
   return (
     <>
-    <Header/>
+    
 <Login/>
-<Footer/>
+
 
     
     </>

@@ -13,9 +13,9 @@ function Signups() {
 
   return (
     <>
-    <Header/>
+   
 <Signup/>
-<Footer/>
+
 
 
     
