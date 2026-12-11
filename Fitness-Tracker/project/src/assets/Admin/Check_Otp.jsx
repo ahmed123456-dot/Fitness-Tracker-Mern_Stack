@@ -19,25 +19,36 @@ const Check_Otp = () => {
   const handleChange = (e) => {
     setOtp(e.target.value.replace(/\D/g, ''));
   };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setMsg({ type: '', text: '' });
-    try {
-      const res = await Check_otp({ Otp: otp, email });
-      setMsg({ type: 'success', text: res.data.message || 'OTP verified' });
-      setTimeout(() => {
-        window.location.href = '/Reset-Password';
-      }, 800);
-    } catch (err) {
-      setMsg({
-        type: 'error',
-        text: err.response?.data?.message || 'Invalid OTP, please try again',
-      });
-      setLoading(false);
-    }
-  };
+ const handleSubmit = async (e) => {
+        e.preventDefault();
+        try {
+          const res = await Check_otp(form);
+         
+          alert(res.data.message);
+          window.location.href = '/Reset-Password'; // Redirect to home page after successful login
+          
+        } catch (err) {
+          setMsg(err.response?.data?.message || 'Otp error');
+        }
+      };
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
+  //   setLoading(true);
+  //   setMsg({ type: '', text: '' });
+  //   try {
+  //     const res = await Check_otp({ Otp: otp, email });
+  //     setMsg({ type: 'success', text: res.data.message || 'OTP verified' });
+  //     setTimeout(() => {
+  //       window.location.href = '/Reset-Password';
+  //     }, 800);
+  //   } catch (err) {
+  //     setMsg({
+  //       type: 'error',
+  //       text: err.response?.data?.message || 'Invalid OTP, please try again',
+  //     });
+  //     setLoading(false);
+  //   }
+  // };
 
   const handleResend = async () => {
     if (cooldown > 0 || !email) return;
@@ -144,3 +155,4 @@ const Check_Otp = () => {
 };
 
 export default Check_Otp;
+
