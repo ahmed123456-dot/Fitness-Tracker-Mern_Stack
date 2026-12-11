@@ -32,10 +32,10 @@ export default function Login() {
       setTimeout(() => {
         window.location.href = target
       }, 800)
-    } catch (err) {
+      } catch (err) {
       setMsg(
         err.response?.data?.message ||
-          'Login nahi ho saka. Email aur password check karke dobara try karein.'
+          'Unable to log in. Please check your email and password and try again.'
       )
       setLoading(false)
     }
